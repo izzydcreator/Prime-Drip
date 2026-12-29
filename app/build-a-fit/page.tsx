@@ -18,7 +18,7 @@ type SelectedGarment = { slotId: CategoryId; product: Product; size: string };
 const SLOTS = [
   { id: 'shirts' as CategoryId, label: 'TOP', title: 'Start with a top', note: 'The piece that sets the tone.', required: true },
   { id: 'pants' as CategoryId, label: 'BOTTOM', title: 'Find your bottom', note: 'Balance the shape and proportion.', required: true },
-  { id: 'outerwear' as CategoryId, label: 'LAYER', title: 'Add a layer', note: 'Optional. A little more character.', required: false },
+  { id: 'outerwear' as CategoryId, label: 'SHOES', title: 'Choose footwear', note: 'Finish your fit with the right pair.', required: false },
   { id: 'accessories' as CategoryId, label: 'DETAIL', title: 'Finish the fit', note: 'The final detail, if it feels right.', required: false },
 ];
 
@@ -122,7 +122,7 @@ export default function BuildAFitPage() {
       </section>
 
       <section className="buildfit-workspace">
-        <div className="buildfit-workspace-intro"><div><span className="eyebrow">THE OUTFIT BUILDER / 01</span><h2>Put it <em>together.</em></h2></div><p>Choose one piece per section. Tops and bottoms form the base; layers and accessories are yours to add or skip.</p></div>
+        <div className="buildfit-workspace-intro"><div><span className="eyebrow">THE OUTFIT BUILDER / 01</span><h2>Put it <em>together.</em></h2></div><p>Choose one piece per section. Tops and bottoms form the base; footwear and accessories are yours to add or skip.</p></div>
         <div className="buildfit-grid">
           <section className="buildfit-picker" aria-label="Choose garments">
             <div className="buildfit-step-tabs" role="tablist" aria-label="Outfit sections">

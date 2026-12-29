@@ -56,7 +56,7 @@ function Landing({ enter }: { enter: () => void }) {
         <details className="navigation-guide">
           <summary><span>HOW TO NAVIGATE</span><span className="navigation-guide-toggle">4 QUICK TIPS <ArrowRight size={12} /></span></summary>
           <ol className="navigation-guide-list">
-            <li><b>01</b><span><strong>Choose a section.</strong> Tap Shirts, Jackets, Pants or Accessories to jump straight there, or drag or swipe the rail to browse.</span></li>
+            <li><b>01</b><span><strong>Choose a section.</strong> Tap Clothes, Footwear, Pants or Accessories to jump straight there, or drag or swipe the rail to browse.</span></li>
             <li><b>02</b><span><strong>Explore a piece.</strong> Tap a garment for its details, choose your size, then add it to Bag or select Buy Now.</span></li>
             <li><b>03</b><span><strong>Build a look.</strong> Browse the Lookbook for curated edits, or use Build a Fit to combine pieces and select sizes.</span></li>
             <li><b>04</b><span><strong>Use your shortcuts.</strong> Tap the {brandConfig.name} to return home. The floating Bag icon shows your item count and opens your bag.</span></li>
@@ -162,14 +162,14 @@ function EndlessRack({ products, onSelect }: { products: Product[]; onSelect: (p
     <div className="rack-scroll-hint"><span>←</span> DRAG OR SWIPE TO BROWSE <span>→</span></div>
     <nav className="rack-category-nav" aria-label="Browse wardrobe categories">
       {categories.map((category) => <button type="button" key={category.id} className={"rack-category-tab" + (activeCategory === category.id ? " is-active" : "")} onClick={() => scrollToCategory(category.id)} aria-pressed={activeCategory === category.id}>
-        {category.id === 'outerwear' ? 'JACKETS' : category.id === 'pants' ? 'PANTS' : category.title.toUpperCase()}
+        {category.title.toUpperCase()}
       </button>)}
     </nav>
     <div ref={scrollRef} className="rack-scroll" onScroll={updateActiveCategory} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDrag} onPointerCancel={stopDrag} onLostPointerCapture={stopDrag} onWheel={onWheel} onClickCapture={onClickCapture} aria-label="Endless horizontal wardrobe rack">
       <div className="rack-track"><div className="rack-track-pipe" /><div className="rack-track-lower-pipe" />
         {categories.map((category, categoryIndex) => {
           const sectionProducts = visibleProducts.filter((p) => p.category === category.id);
-          const sectionTitle = category.id === 'pants' ? 'PANTS' : category.title.toUpperCase();
+          const sectionTitle = category.title.toUpperCase();
           return <section className="rack-category" key={category.id} aria-label={category.title} data-rack-category={category.id}>
             <div className="rack-category-heading"><span className={categoryIndex === 0 ? "rack-section-marker" : "rack-transition-marker"}>{String(categoryIndex + 1).padStart(2, '0')} / {sectionTitle}</span><small>{String(sectionProducts.length).padStart(2, '0')} PIECES</small></div>
             <div className="rack-category-pieces">{sectionProducts.length ? sectionProducts.map((p) => <RackGarment key={p.id} product={p} onClick={() => onSelect(p)} />) : <div className="rack-empty-category">No pieces on this section just yet.</div>}</div>
