@@ -113,7 +113,7 @@ export const useStore = create<StoreState>()(persist((set, get) => ({
   resetDemo: () => set({ products: seedProducts, cart: [], buyNowItem: null, orders: [] })
 }), {
   name: `${brandConfig.storageNamespace}-demo-v1`,
-  version: 5,
+  version: 6,
   storage: createJSONStorage(() => localStorage),
   migrate: (persisted: any) => {
     const previous = (persisted?.products ?? []) as Product[];

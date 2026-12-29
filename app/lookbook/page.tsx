@@ -13,9 +13,11 @@ import CurrencySwitcher from '@/components/CurrencySwitcher';
 
 type Look = { id: string; number: string; title: string; note: string; direction: string; productIds: string[] };
 const LOOKS: Look[] = [
-  { id: 'everyday', number: '01', title: 'The everyday uniform', note: 'A clean starting point. Easy layers, good proportions and pieces that do the work without asking for attention.', direction: 'RELAXED / EVERYDAY / REPEAT', productIds: ['shirt-01', 'pant-01', 'acc-01'] },
-  { id: 'after-hours', number: '02', title: 'After hours', note: 'A little more structure after dark. A statement layer, soft shirting and a trouser with room to move.', direction: 'TEXTURE / LAYERS / EVENING', productIds: ['shirt-03', 'outer-01', 'pant-03'] },
-  { id: 'weekend', number: '03', title: 'The weekend rotation', note: 'Comfort first, character always. A heavyweight base, a throw-on layer and utility details.', direction: 'OFF-DUTY / UTILITY / COMFORT', productIds: ['shirt-02', 'outer-02', 'pant-02', 'acc-02'] },
+  { id: 'daily-standard', number: '01', title: 'The daily standard', note: 'A dependable shirt-and-denim pairing, finished with a clean sneaker and a steel watch. Quietly put together without trying too hard.', direction: 'CLEAN / EVERYDAY / EASY', productIds: ['cloth-02', 'pant-01', 'shoe-01', 'watch-01'] },
+  { id: 'utility-mode', number: '02', title: 'Utility mode', note: 'A relaxed tee meets cargo trousers and a neutral runner. The chronograph adds a sport-minded finish.', direction: 'OFF-DUTY / FUNCTION / STREET', productIds: ['cloth-01', 'pant-02', 'shoe-02', 'watch-03'] },
+  { id: 'after-hours', number: '03', title: 'After hours', note: 'Soft shirting, a pleated trouser and an espresso loafer create a sharper silhouette. A dress watch keeps the details considered.', direction: 'POLISHED / EVENING / REFINED', productIds: ['cloth-02', 'pant-03', 'shoe-03', 'watch-02'] },
+  { id: 'soft-neutral', number: '04', title: 'The soft neutral', note: 'A dark oversized tee balances a sand chino and everyday sneakers. Understated accessories keep the combination easy to repeat.', direction: 'NEUTRAL / RELAXED / REPEAT', productIds: ['cloth-01', 'pant-04', 'shoe-01', 'watch-01'] },
+  { id: 'wide-leg-perspective', number: '05', title: 'Wide-leg perspective', note: 'A crisp cotton shirt gives the deep-olive wide-leg trouser a cleaner edge. Loafers and a bold chronograph finish the look.', direction: 'MODERN / PROPORTION / CHARACTER', productIds: ['cloth-02', 'pant-05', 'shoe-03', 'watch-03'] },
 ];
 
 function LookCard({ look, items }: { look: Look; items: Product[] }) {
@@ -76,7 +78,7 @@ export default function LookbookPage() {
       <Link href="/cart" className="cart-trigger" aria-label={'Open bag, ' + cartCount(cart) + ' items'}><ShoppingBag size={19} /><span className="cart-count-badge" aria-hidden="true" data-count={cartCount(cart)}>{cartCount(cart)}</span></Link>
     </header>
     <section className="lookbook-hero">
-      <div className="lookbook-hero-top"><span>{brandConfig.name.toUpperCase()} / {brandConfig.copy.lookbookSectionLabel}</span><span>001 — 003 / THE CURRENT EDITS</span></div>
+      <div className="lookbook-hero-top"><span>{brandConfig.name.toUpperCase()} / {brandConfig.copy.lookbookSectionLabel}</span><span>001 — 005 / THE CURRENT EDITS</span></div>
       <div className="lookbook-hero-copy"><span className="eyebrow">{brandConfig.copy.lookbookEyebrow}</span><h1>{brandConfig.copy.lookbookFirstLine}<br/><em>{brandConfig.copy.lookbookEmphasis}</em></h1><p>{brandConfig.copy.lookbookDescription}</p><div className="lookbook-hero-actions"><Link href="/?view=rack" className="lookbook-hero-link">ENTER THE WARDROBE <ArrowUpRight size={15}/></Link><Link href="/build-a-fit" className="lookbook-hero-link">BUILD YOUR OWN FIT <ArrowUpRight size={15}/></Link></div></div>
       <div className="lookbook-hero-mark"><span>THE</span><b>LOOK<br/>BOOK</b><span>{brandConfig.name.toUpperCase()} / {brandConfig.orderPrefix}</span></div>
       <div className="lookbook-hero-foot"><span>ONE-OFF FINDS</span><span>STYLE THEM YOUR WAY</span></div>
